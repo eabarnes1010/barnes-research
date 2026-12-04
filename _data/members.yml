@@ -47,6 +47,13 @@ current:
     image: people/eunkyoung-choi.jpg
     website: https://kyoungyi.github.io/
 
+  - name: Sonia Cromp
+    role: Postdoc
+    affiliation: BU
+    email: cromp@bu.edu
+    image: people/sonia-cromp.jpg
+    website: https://socromp.github.io/
+
   - name: Ashley Dwyer
     role: PhD Candidate
     affiliation: CSU/BU
