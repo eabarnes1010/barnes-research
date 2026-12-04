@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Kevin Chan joins the group as a Ph.D. student!
+Kevin Chan joins the group as a Ph.D. student.

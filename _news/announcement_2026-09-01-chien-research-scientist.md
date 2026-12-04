@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Mu-Ting Chien is promoted to Research Scientist!
+Mu-Ting Chien is promoted to Research Scientist.
