@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Sonia Cromp joins the group as a postdoc!
+Sonia Cromp joins the group as a postdoc.

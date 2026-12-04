@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Clark Ikezu joins the group as a Ph.D. student!
+Clark Ikezu joins the group as a Ph.D. student.

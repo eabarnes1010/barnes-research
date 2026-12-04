@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Becca Baiman is promoted to Research Scientist!
+Becca Baiman is promoted to Research Scientist.
