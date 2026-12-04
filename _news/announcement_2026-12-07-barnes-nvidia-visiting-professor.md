@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Libby Barnes begins a 12-month, part-time appointment as Visiting Professor, AI Weather and Climate Research, at NVIDIA.
+Libby begins a 12-month, part-time appointment as Visiting Professor, AI Weather and Climate Research, at NVIDIA.
