@@ -302,7 +302,14 @@
       {%- if entry.year %} {{ entry.year }}.{% endif %} "{{ cite_title }}
       {%- unless cite_title_tail == '?' or cite_title_tail == '!' %}.{% endunless %}"
       {%- if cite_source != '' %} {{ cite_source | strip }}{% endif -%}
-      {%- if entry.doi %} https://doi.org/{{ entry.doi }}.{% elsif entry.url %} {{ entry.url }}.{% endif -%}
+      {%- comment -%} Link: DOI wins; otherwise the preprint (a local PDF becomes an absolute site URL so it works when pasted elsewhere); otherwise `url`. {%- endcomment -%}
+      {%- if entry.doi %} https://doi.org/{{ entry.doi }}.
+      {%- elsif entry.preprint -%}
+        {%- if entry.preprint contains '://' %} {{ entry.preprint | strip }}.
+        {%- else %} {{ entry.preprint | strip | prepend: '/assets/pdf/' | absolute_url }}.
+        {%- endif -%}
+      {%- elsif entry.url %} {{ entry.url }}.
+      {%- endif -%}
     {%- endcapture -%}
 
     <!-- Links/Buttons -->
