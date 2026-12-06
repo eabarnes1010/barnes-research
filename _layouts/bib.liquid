@@ -302,17 +302,17 @@
       {%- if entry.year %} {{ entry.year }}.{% endif %} "{{ cite_title }}
       {%- unless cite_title_tail == '?' or cite_title_tail == '!' %}.{% endunless %}"
       {%- if cite_source != '' %} {{ cite_source | strip }}{% endif -%}
-      {%- comment -%} Link: DOI, then the published `html` page, then the preprint, then `url`; a local file becomes an absolute site URL so it works when pasted elsewhere. {%- endcomment -%}
-      {%- if entry.doi %} https://doi.org/{{ entry.doi }}.
+      {%- comment -%} Link: DOI, then the published `html` page, then the preprint, then `url`; a local file becomes an absolute site URL so it works when pasted elsewhere; no period follows the link so it pastes cleanly. {%- endcomment -%}
+      {%- if entry.doi %} https://doi.org/{{ entry.doi }}
       {%- elsif entry.html -%}
-        {%- if entry.html contains '://' %} {{ entry.html | strip }}.
-        {%- else %} {{ entry.html | strip | prepend: '/assets/html/' | absolute_url }}.
+        {%- if entry.html contains '://' %} {{ entry.html | strip }}
+        {%- else %} {{ entry.html | strip | prepend: '/assets/html/' | absolute_url }}
         {%- endif -%}
       {%- elsif entry.preprint -%}
-        {%- if entry.preprint contains '://' %} {{ entry.preprint | strip }}.
-        {%- else %} {{ entry.preprint | strip | prepend: '/assets/pdf/' | absolute_url }}.
+        {%- if entry.preprint contains '://' %} {{ entry.preprint | strip }}
+        {%- else %} {{ entry.preprint | strip | prepend: '/assets/pdf/' | absolute_url }}
         {%- endif -%}
-      {%- elsif entry.url %} {{ entry.url }}.
+      {%- elsif entry.url %} {{ entry.url }}
       {%- endif -%}
     {%- endcapture -%}
 
