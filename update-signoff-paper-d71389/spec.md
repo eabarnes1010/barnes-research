@@ -20,8 +20,6 @@ Update the `@article{lin2026signoff, ...}` BibTeX entry in `_bibliography/papers
   - `bin/build_pub_peryear.py` (stdlib BibTeX year parser invoked by `test_bibliography.py` and `deploy.yml`).
 - **Ephemeral Lifecycle Artifacts (Purged at Phase 3 Step 7b via `git rm -rf --ignore-unmatch "update-signoff-paper-d71389"`)**:
   - `update-signoff-paper-d71389/spec.md`
-  - `update-signoff-paper-d71389/plan.md`
-  - `update-signoff-paper-d71389/test_signoff_bib.py` (entry-specific TDD RED/GREEN test suite validating `lin2026signoff` fields and BibTeX syntax without polluting Prof. Barnes's generalized `test/test_bibliography.py`, preserving commit `6c302bc` invariant)
   - `update-signoff-paper-d71389/review_prompt.md`
   - `update-signoff-paper-d71389/reviewer_scorecard.md`
 
@@ -48,23 +46,12 @@ Target BibTeX block in `_bibliography/papers.bib` (preserving 2-space indentatio
 
 ## 4. Testing Strategy
 
-1. **Phase 2 RED Test Suite (`update-signoff-paper-d71389/test_signoff_bib.py`)**:
-   - Load `get_bib_entries` from `REPO_ROOT / "test" / "test_bibliography.py"` via `sys.path.insert(0, str(REPO_ROOT / "test"))` and `from test_bibliography import get_bib_entries` (matching the `sys.path.insert` pattern in `test/test_bibliography.py:58-59` and avoiding PEP 420 stdlib `Lib/test/__init__.py` shadowing, since `<repo>/test/` has no `__init__.py`), combined with strict per-field BibTeX key-value parsing (verifying balanced braces and mandatory trailing commas on every field except the last).
-   - Assert exact `lin2026signoff` field contract:
-     - Entry exists exactly once (`@article{lin2026signoff, ...}`).
-     - `title == "git-signoff: Bringing Human Accountability Back to Agent-Powered Research"` (exact case match).
-     - `author == "Lin, Jerry"`.
-     - `journal == "Bay Area Machine Learning Symposium (BayLearn)"`.
-     - `year == "2026"`.
-     - `group_led == "true"`.
-     - `preprint == "https://arxiv.org/abs/2612.13894"` (HTTPS `abs` URL, not `/pdf/` or `http://`).
-     - `note` field is absent (specifically no `non-refereed` field).
-     - `doi`, `html`, `url`, `arxiv` fields are absent.
-   - Executed via isolated environment runner:
-     `python3 ~/.gemini/scripts/run_in_env.py /Users/jerrylin/.gemini/tmp/worktrees/barnes-research_update-signoff-paper-d71389 pytest update-signoff-paper-d71389/test_signoff_bib.py`
-     Must fail cleanly (`AssertionError` on `title`, missing `preprint`, and present `note`) prior to `_bibliography/papers.bib` edit.
-2. **Phase 2 GREEN & Regression Suite**:
-   - Run both `pytest update-signoff-paper-d71389/test_signoff_bib.py` and `pytest test/test_bibliography.py` via `run_in_env.py` (`test_pub_peryear_generator_runs` imports `build_pub_peryear.entry_years` in-memory to verify `papers.bib` parses cleanly without mutating `_data/pub_peryear.yml`; do NOT execute `python3 bin/build_pub_peryear.py` directly as a CLI command because `main()` ignores CLI flags and unconditionally overwrites `_data/pub_peryear.yml`).
+1. **Zero New Single-Entry Tests (Human-Approved Ponytail Directive)**:
+   - Per explicit human alignment, do NOT add permanent or ephemeral single-paper tests for static `.bib` string values (preserving commit `6c302bc` generalized test design).
+2. **Existing Generalized Suite Execution**:
+   - Validate via isolated environment runner against existing `test/test_bibliography.py`:
+     `python3 ~/.gemini/scripts/run_in_env.py /Users/jerrylin/.gemini/tmp/worktrees/barnes-research_update-signoff-paper-d71389 pytest test/test_bibliography.py -v`
+     (`test_pub_peryear_generator_runs` imports `build_pub_peryear.entry_years` in-memory to verify `papers.bib` parses cleanly without mutating `_data/pub_peryear.yml`; do NOT execute `python3 bin/build_pub_peryear.py` directly as a CLI command).
 3. **Post-Cleanup Verification (Phase 3 Step 7b)**:
    - After `git rm -rf --ignore-unmatch "update-signoff-paper-d71389"`, verify `git diff origin/main...HEAD` touches **only** `_bibliography/papers.bib`, and re-run `pytest test/test_bibliography.py` via `run_in_env.py` to confirm 100% pass.
 
@@ -83,6 +70,6 @@ Target BibTeX block in `_bibliography/papers.bib` (preserving 2-space indentatio
 ## 6. Acceptance Criteria
 
 - [ ] `@article{lin2026signoff, ...}` in `_bibliography/papers.bib` matches Section 3 byte-for-byte.
-- [ ] `test/test_bibliography.py` and `update-signoff-paper-d71389/test_signoff_bib.py` pass 100% in GREEN phase; `test/test_bibliography.py` passes 100% post-ephemeral-cleanup.
+- [ ] `test/test_bibliography.py` passes 100% before and after ephemeral cleanup.
 - [ ] Final branch diff against `origin/main` modifies only `_bibliography/papers.bib` with zero ephemeral artifacts remaining.
 - [ ] Primary workspace `/Users/jerrylin/Desktop/polished_repos/barnes-research` remains clean on `main` (`04aa9b7`).
