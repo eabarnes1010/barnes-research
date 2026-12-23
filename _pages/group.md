@@ -48,7 +48,10 @@ description: Members of the Barnes Research Group.
 {% for m in people %}
   <div class="member {% if cohort == 'former' %}alum{% endif %}">
     {% if m.image %}
-      <img class="avatar" src="{{ '/assets/img/' | append: m.image | relative_url }}" alt="{{ m.name }}">
+      {% comment %} Serve the 480px WebP that jekyll-imagemagick makes from every photo; fall back to the original if it is missing. {% endcomment %}
+      {% assign photo = m.image | prepend: "/assets/img/" | relative_url %}
+      {% assign photo_ext = m.image | split: "." | last | prepend: "." %}
+      <img class="avatar" src="{{ photo | replace: photo_ext, '-480.webp' }}" onerror="this.onerror=null;this.src='{{ photo }}'" alt="{{ m.name }}" width="110" height="110" loading="lazy">
     {% else %}
       {% assign parts = m.name | remove: "(" | remove: ")" | split: " " %}
       {% assign ini = parts.first | slice: 0 | append: parts.last | slice: 0 | upcase %}
