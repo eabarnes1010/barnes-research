@@ -7,7 +7,7 @@ importance: 1
 category: research
 ---
 
-{% include figure.liquid loading="eager" path="assets/img/research/tc_genesis_muting.png" class="img-fluid rounded z-depth-1" alt="AI for Science research figure" %}
+{% include figure.liquid loading="eager" width="3087" height="994" path="assets/img/research/tc_genesis_muting.png" class="img-fluid rounded z-depth-1" alt="AI for Science research figure" %}
 
 <p class="caption" style="color: var(--global-text-color-light);">We evaluated the performance of AI climate models (right) to simulate tropical cyclone genesis. Figure by Dr. Mu-Ting Chien and adapated from Chien et al. (2025).</p>
 

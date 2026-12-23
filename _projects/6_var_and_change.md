@@ -7,7 +7,7 @@ importance: 1
 category: research
 ---
 
-{% include figure.liquid loading="eager" path="assets/img/research/ce_ashley_single.png" class="img-fluid rounded z-depth-1" alt="Variability and Change research figure" %}
+{% include figure.liquid loading="eager" width="1873" height="1021" path="assets/img/research/ce_ashley_single.png" class="img-fluid rounded z-depth-1" alt="Variability and Change research figure" %}
 
 <p class="caption" style="color: var(--global-text-color-light);">Conditional frequencies of compound extremes under El Nino conditions. Figure by Ashley Dwyer and adapted from Dwyer et al. (2026).</p>
 

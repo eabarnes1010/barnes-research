@@ -1,0 +1,13 @@
+{%- comment -%}
+  Equations. Add this include once, anywhere in the body of a page that contains
+  math; without it, readers see the raw $...$ source. It loads MathJax on that
+  page only (about 200 KB), which is why `enable_math` stays off in _config.yml.
+  The version and integrity hash come from third_party_libraries in _config.yml.
+{%- endcomment -%}
+<script src="{{ '/assets/al_math/js/mathjax-setup.js' | relative_url }}"></script>
+<script
+  defer
+  src="{{ site.third_party_libraries.mathjax.url.js }}"
+  integrity="{{ site.third_party_libraries.mathjax.integrity.js }}"
+  crossorigin="anonymous"
+></script>

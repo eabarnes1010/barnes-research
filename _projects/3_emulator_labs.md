@@ -9,13 +9,13 @@ category: research
 
 <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
   <div style="flex: 1 1 200px;">
-    {% include figure.liquid loading="eager" path="assets/img/research/rewind_1.gif" class="img-fluid rounded z-depth-1" avoid_scaling=true alt="Rewound climate trajectory 1" %}
+    {% include figure.liquid loading="eager" width="640" height="480" path="assets/img/research/rewind_1.gif" class="img-fluid rounded z-depth-1" avoid_scaling=true alt="Rewound climate trajectory 1" %}
   </div>
   <div style="flex: 1 1 200px;">
-    {% include figure.liquid loading="eager" path="assets/img/research/rewind_2.gif" class="img-fluid rounded z-depth-1" avoid_scaling=true alt="Rewound climate trajectory 2" %}
+    {% include figure.liquid loading="eager" width="640" height="480" path="assets/img/research/rewind_2.gif" class="img-fluid rounded z-depth-1" avoid_scaling=true alt="Rewound climate trajectory 2" %}
   </div>
   <div style="flex: 1 1 200px;">
-    {% include figure.liquid loading="eager" path="assets/img/research/rewind_3.gif" class="img-fluid rounded z-depth-1" avoid_scaling=true alt="Rewound climate trajectory 3" %}
+    {% include figure.liquid loading="eager" width="640" height="480" path="assets/img/research/rewind_3.gif" class="img-fluid rounded z-depth-1" avoid_scaling=true alt="Rewound climate trajectory 3" %}
   </div>
 </div>
 

@@ -92,6 +92,16 @@ Each page in the top navigation is one file in [`_pages/`](_pages/):
 
 The text below the `---` block is plain [Markdown](https://www.markdownguide.org/basic-syntax/). Leave the part **between** the two `---` lines (the "front matter") alone unless you know what it does.
 
+### Add equations to a page
+
+Write the math in LaTeX: `$$f_0 = 2\Omega\sin\phi$$` inside a sentence, or the same thing on its own line for a centered equation. Then add this line once, anywhere in the body of that page:
+
+```liquid
+{% include math.liquid %}
+```
+
+Without it, readers see the raw `$$...$$` text. It is per page on purpose, because the math library is large and most pages don't need it. If a paper title in `papers.bib` ever contains math, add the line to `_pages/publications.md`.
+
 ### Add or edit a research theme
 
 Each theme on the Research page is a file in [`_projects/`](_projects/) (e.g. `1_explainable_ai.md`). Copy one, change the `title`, `description`, and body text. To add a thumbnail, put an image in `assets/img/` and reference it in the `img:` field.

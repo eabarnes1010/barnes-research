@@ -9,7 +9,7 @@ description:
 
 <div class="row justify-content-sm-center">
   <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid loading="eager" path="assets/img/people/prof_pic.jpg" title="Elizabeth A. Barnes" class="img-fluid rounded z-depth-1" %}
+    {% include figure.liquid loading="eager" sizes="(min-width: 576px) 350px, 95vw" width="998" height="1063" path="assets/img/people/prof_pic.jpg" title="Elizabeth A. Barnes" class="img-fluid rounded z-depth-1" %}
   </div>
   <div class="col-sm-8 mt-3 mt-md-0">
     <p><strong>Dr. Elizabeth Barnes</strong> is the Dalton Family Chair in Environmental Data Science &amp; Sustainability, Professor of Computing &amp; Data Sciences, and Professor of Earth &amp; Environment at Boston University, which she joined in 2025.</p>

@@ -1,6 +1,7 @@
 ---
 layout: cv
 permalink: /cv/
+published: false # template placeholder (Albert Einstein's CV); delete this line once _data/cv.yml is real
 title: CV
 nav: false
 nav_order: 10

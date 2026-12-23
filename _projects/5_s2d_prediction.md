@@ -7,7 +7,7 @@ importance: 1
 category: research
 ---
 
-{% include figure.liquid loading="eager" path="assets/img/research/analog_masks_martin.png" class="img-fluid rounded z-depth-1" alt="Daily-to-Decadal Prediction research figure" %}
+{% include figure.liquid loading="eager" width="1638" height="1024" path="assets/img/research/analog_masks_martin.png" class="img-fluid rounded z-depth-1" alt="Daily-to-Decadal Prediction research figure" %}
 
 <p class="caption" style="color: var(--global-text-color-light);">Learned masks for analog forecasting. These maps highlight the regions where the model has learned to focus on for accurate regional predictions. Figure by Dr. Martin Fernandez and adapted from Fernandez and Barnes (2026).</p>
 

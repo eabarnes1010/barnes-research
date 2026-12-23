@@ -16,6 +16,10 @@
   --bu-red: #cc0000;
   --bu-red-dark: #990000;
 
+  // Secondary text (roles, captions, card blurbs). The gem's #828282 is 3.8:1 on
+  // white and 4.4:1 on the dark background; WCAG AA asks for 4.5:1.
+  --global-text-color-light: #696969;
+
   // Footer should blend with the page (the gem default is a heavy dark bar that
   // stands out too much). These reference the theme bg/text so they adapt per mode.
   --global-footer-bg-color: var(--global-bg-color);
@@ -25,6 +29,7 @@
 html[data-theme="dark"] {
   --global-theme-color: #ff4c4c; // lighter scarlet for contrast on dark bg
   --global-hover-color: #ff7070;
+  --global-text-color-light: #a3a3a3;
 
   // These two were previously only set in :root, so every var(--bu-red) stayed
   // at BU scarlet on a dark background and each spot that noticed got its own
@@ -59,13 +64,18 @@ h6,
 // ===========================================================================
 
 // ---- Hero: clouds banner with the title centered ON the image -------------
+// The banner is 100vw wide, which includes the scrollbar, so on Windows (and on
+// Macs set to always show scrollbars) the page could be nudged sideways.
+body {
+  overflow-x: clip;
+}
 .lab-banner {
   position: relative;
   width: 100vw;
   left: 50%;
   transform: translateX(-50%); // break out of the centered content column
   min-height: clamp(310px, 50vh, 540px);
-  margin-top: -1rem;
+  margin-top: -3rem; // cancels the theme's mt-5, so the banner meets the navbar
   margin-bottom: 2.5rem;
   display: flex; // center the content...
   align-items: center; // ...vertically...
@@ -88,7 +98,7 @@ html[data-theme="dark"] .lab-banner {
 .lab-banner-content {
   position: relative;
   text-align: center;
-  padding: 3rem 1.5rem;
+  padding: 3rem 1rem; // wider side padding pushed the one-line title off a 375px phone
   max-width: 1000px;
 }
 .lab-title {
@@ -239,8 +249,8 @@ html[data-theme="dark"] .lab-banner {
   height: 100%;
   display: block;
 }
-// Caveat = legible marker/handwriting face (loaded via the google_fonts URL in
-// _config.yml), matching the whiteboard-animation aesthetic.
+// Caveat = legible marker/handwriting face, matching the whiteboard-animation
+// aesthetic. Loaded in _layouts/home.liquid, cut down to the glyphs the chart uses.
 .pub-yearchart-tick {
   font-family: "Caveat", "Comic Sans MS", cursive;
   font-size: 12px;
@@ -311,6 +321,17 @@ html[data-theme="dark"] .lab-banner {
     transform 0.18s ease,
     box-shadow 0.18s ease;
 }
+// One image shape for every research card, so the titles line up across a row and
+// nothing jumps while the images load. Figures (.png) are shown whole on white;
+// photographs (.jpg) fill the tile.
+.projects .card-img-top {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #fff;
+}
+.projects .card-img-top[src$=".jpg"] {
+  object-fit: cover;
+}
 .projects .card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 22px rgba(204, 0, 0, 0.2);
@@ -330,6 +351,17 @@ html[data-theme="dark"] .lab-banner {
 }
 .member .links a {
   color: var(--global-theme-color);
+}
+
+// Links inside sentences. Red alone is too close to the text colour for some
+// readers to spot (2.6:1; WCAG asks for 3:1 when colour is the only cue).
+.lab-intro a,
+.news-archive td a,
+.post article > p a,
+.post article > ul a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 blockquote {
@@ -607,4 +639,18 @@ html[data-theme="dark"] .research-pager__btn {
 html[data-theme="dark"] .research-pager__btn:hover {
   background: #2c2c32;
   color: var(--bu-red-dark);
+}
+// On phones there is no side margin for the arrows to float in, so they covered
+// the figures and text. Put them in a row after the content instead.
+@media (max-width: 767px) {
+  .research-pager {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+  }
+  .research-pager__btn,
+  .research-pager__btn:hover {
+    position: static;
+    transform: none;
+  }
 }
