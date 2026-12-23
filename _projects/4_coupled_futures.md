@@ -7,7 +7,7 @@ importance: 1
 category: research
 ---
 
-{% include figure.liquid loading="eager" path="assets/img/research/trade_worst.png" class="img-fluid rounded z-depth-1" alt="Human-Earth Futures research figure" %}
+{% include figure.liquid loading="eager" width="1908" height="1203" path="assets/img/research/trade_worst.png" class="img-fluid rounded z-depth-1" alt="Human-Earth Futures research figure" %}
 
 <p class="caption" style="color: var(--global-text-color-light);">We explore the range of possibilities for caloric trade worldwide under different internal variability trajectories. This figure shows that some countries could have up to 90\% of their calories under climate stress from internal variability alone. Figure from Keys et al. (2025).</p>
 

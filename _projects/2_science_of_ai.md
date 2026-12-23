@@ -7,7 +7,7 @@ importance: 1
 category: research
 ---
 
-{% include figure.liquid loading="eager" path="assets/img/research/ar_forgetting_wade_long.png" class="img-fluid rounded z-depth-1" alt="Science of AI research figure" %}
+{% include figure.liquid loading="eager" width="2698" height="462" path="assets/img/research/ar_forgetting_wade_long.png" class="img-fluid rounded z-depth-1" alt="Science of AI research figure" %}
 
 <p class="caption" style="color: var(--global-text-color-light);">Watching an AI weather model learn to forecast an atmospheric river, and then forget what it learned at checkpoint 27. Figure by Annabel Wade.</p>
 
