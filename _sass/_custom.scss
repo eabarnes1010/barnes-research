@@ -16,6 +16,10 @@
   --bu-red: #cc0000;
   --bu-red-dark: #990000;
 
+  // Secondary text (roles, captions, card blurbs). The gem's #828282 is 3.8:1 on
+  // white and 4.4:1 on the dark background; WCAG AA asks for 4.5:1.
+  --global-text-color-light: #696969;
+
   // Footer should blend with the page (the gem default is a heavy dark bar that
   // stands out too much). These reference the theme bg/text so they adapt per mode.
   --global-footer-bg-color: var(--global-bg-color);
@@ -25,6 +29,7 @@
 html[data-theme="dark"] {
   --global-theme-color: #ff4c4c; // lighter scarlet for contrast on dark bg
   --global-hover-color: #ff7070;
+  --global-text-color-light: #a3a3a3;
 
   // These two were previously only set in :root, so every var(--bu-red) stayed
   // at BU scarlet on a dark background and each spot that noticed got its own

@@ -86,6 +86,7 @@ description:
     font-size:clamp(20px,2.4vw,25px);line-height:1.12;letter-spacing:-.005em;margin:0;}
   .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:7px 0 0;
     display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .meta .inst{color:var(--body);} /* the theme's near-white dark-mode text is invisible on these white cards */
   .meta .yr{color:var(--ink);font-weight:500;}
   .meta .dot{opacity:.5;}
   .blurb{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.5;
