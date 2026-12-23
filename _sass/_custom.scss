@@ -353,6 +353,17 @@ html[data-theme="dark"] .lab-banner {
   color: var(--global-theme-color);
 }
 
+// Links inside sentences. Red alone is too close to the text colour for some
+// readers to spot (2.6:1; WCAG asks for 3:1 when colour is the only cue).
+.lab-intro a,
+.news-archive td a,
+.post article > p a,
+.post article > ul a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 blockquote {
   border-left: 4px solid var(--bu-red) !important;
 }
