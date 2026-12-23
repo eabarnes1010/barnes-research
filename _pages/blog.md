@@ -1,6 +1,7 @@
 ---
 layout: default
 permalink: /blog/
+published: false # no posts yet; delete this line, and set blog_name in _config.yml, to start a blog
 title: blog
 nav: false
 nav_order: 11
