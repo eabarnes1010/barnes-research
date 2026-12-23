@@ -44,6 +44,8 @@ layout: default
         autoplay
         muted
         playsinline
+        width="960"
+        height="320"
         preload="metadata"
         poster="{{ '/assets/img/ai-earth-poster.jpg' | relative_url }}"
         aria-label="Animated hand-drawn diagram: Earth data flowing through interpretable AI models into climate-impact predictions."
@@ -55,6 +57,12 @@ layout: default
         (function () {
           var v = document.getElementById('lab-feature-video');
           if (!v) return;
+          // Visitors who ask their device for less motion get the still poster.
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            v.removeAttribute('autoplay');
+            v.pause();
+            return;
+          }
           var start = parseFloat(v.dataset.start) || 0; // seconds to skip at start of each loop — tweak data-start
           var seek = function () {
             try {
@@ -74,7 +82,18 @@ layout: default
   </a>
   <a class="lab-feature" href="{{ '/group/' | relative_url }}">
     <div class="lab-feature-media">
-      <img src="{{ '/assets/img/people/Barnes_Group_Photo_FA26.jpg' | relative_url }}" alt="The Barnes Research Group" loading="lazy">
+      {%- comment -%}
+        Smaller WebP made from the .jpg at build time. Not lazy-loaded: on a laptop
+        this is the largest image in the first screen, so it should load right away.
+      {%- endcomment -%}
+      {%- assign group_photo = '/assets/img/people/Barnes_Group_Photo_FA26.jpg' | relative_url -%}
+      <img
+        src="{{ group_photo | replace: '.jpg', '-800.webp' }}"
+        onerror="this.onerror=null;this.src='{{ group_photo }}'"
+        alt="The Barnes Research Group"
+        width="636"
+        height="334"
+      >
     </div>
     <h3>Members</h3>
     <p>Meet the group.</p>
@@ -117,6 +136,11 @@ layout: default
     a hand-drawn baseline, Caveat marker font for the label and year ticks.
   ============================================================================
 -->
+<!-- Only the glyphs the chart draws (digits, the ’ mark, "papers / year"). Add any new label characters to text=. -->
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&text=0123456789%E2%80%99papers%20%2Fyer&display=swap"
+>
 <script src="{{ '/assets/js/rough.min.js' | relative_url }}"></script>
 <script>
   (function () {

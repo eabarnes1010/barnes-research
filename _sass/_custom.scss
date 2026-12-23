@@ -239,8 +239,8 @@ html[data-theme="dark"] .lab-banner {
   height: 100%;
   display: block;
 }
-// Caveat = legible marker/handwriting face (loaded via the google_fonts URL in
-// _config.yml), matching the whiteboard-animation aesthetic.
+// Caveat = legible marker/handwriting face, matching the whiteboard-animation
+// aesthetic. Loaded in _layouts/home.liquid, cut down to the glyphs the chart uses.
 .pub-yearchart-tick {
   font-family: "Caveat", "Comic Sans MS", cursive;
   font-size: 12px;
