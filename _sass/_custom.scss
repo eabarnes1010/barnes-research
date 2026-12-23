@@ -75,7 +75,7 @@ body {
   left: 50%;
   transform: translateX(-50%); // break out of the centered content column
   min-height: clamp(310px, 50vh, 540px);
-  margin-top: -1rem;
+  margin-top: -3rem; // cancels the theme's mt-5, so the banner meets the navbar
   margin-bottom: 2.5rem;
   display: flex; // center the content...
   align-items: center; // ...vertically...
